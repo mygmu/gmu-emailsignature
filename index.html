@@ -45,6 +45,7 @@ details{margin-top:4px}summary{cursor:pointer;font-weight:600;font-size:13px}
   <label for="f_dept">Department <span class="o">(optional)</span></label><input id="f_dept" type="text" maxlength="60" placeholder="e.g. College of Pharmacy">
   <div class="g2"><div><label for="f_phone">Telephone</label><input id="f_phone" type="text" maxlength="24" inputmode="tel"></div>
   <div><label for="f_ext">Extension <span class="o">(optional)</span></label><input id="f_ext" type="text" maxlength="8" inputmode="numeric" placeholder="1234"></div></div>
+  <div class="g2"><div><label for="f_direct">Direct number <span class="o">(optional)</span></label><input id="f_direct" type="text" maxlength="24" inputmode="tel" placeholder="+971 6 000 0000"></div><div></div></div>
   <label for="f_email">Email <span class="o">(required)</span></label><input id="f_email" type="email" maxlength="70" autocomplete="email" placeholder="layla.almansoori@gmu.ac.ae">
   <p class="hint">The layout, colours, banner, social icons and disclaimer follow the template approved by Thumbay Media and cannot be changed here.</p>
  </div>
@@ -101,7 +102,7 @@ function save(){var s={};AK.forEach(function(k){s[k]=$(k).value});try{localStora
 function unlock(on){$('a_lock').hidden=on;$('a_body').hidden=!on;try{on?sessionStorage.setItem('gmu_adm','1'):sessionStorage.removeItem('gmu_adm')}catch(e){}}
 function base(){var b=$('a_base').value.trim();if(b&&b.slice(-1)!=='/')b+='/';return b}
 /* ---------- signature (approved Thumbay Media template) ---------- */
-function V(){return{name:$('f_name').value.trim(),title:$('f_title').value.trim(),dept:$('f_dept').value.trim(),phone:$('f_phone').value.trim(),ext:$('f_ext').value.trim(),email:$('f_email').value.trim()}}
+function V(){return{name:$('f_name').value.trim(),title:$('f_title').value.trim(),dept:$('f_dept').value.trim(),phone:$('f_phone').value.trim(),ext:$('f_ext').value.trim(),direct:$('f_direct').value.trim(),email:$('f_email').value.trim()}}
 function sig(mode){var v=V(),b=base();var F='font-family:Arial,Helvetica,sans-serif;';
  var imgf=$('a_img').value.trim()||DEFAULTS.img;
  var src=function(f,def){return(mode==='preview'&&f===def)?IM[def]:b+f};
@@ -116,6 +117,7 @@ function sig(mode){var v=V(),b=base();var F='font-family:Arial,Helvetica,sans-se
  if(v.dept)h+=td(gold,esc(v.dept));
  h+=td(gold,'Gulf Medical University');
  var ph='';if(v.phone){var tel=v.phone.replace(/[^\d+]/g,'');ph='Tel: <a href="tel:'+esc(tel)+'" style="color:'+LINK+';text-decoration:underline">'+esc(v.phone)+'</a>'+(v.ext?' Ext: '+esc(v.ext):'')}else if(v.ext){ph='Ext: '+esc(v.ext)}
+ if(v.direct){var dt=v.direct.replace(/[^\d+]/g,'');ph+=(ph?' | ':'')+'Direct: <a href="tel:'+esc(dt)+'" style="color:'+LINK+';text-decoration:underline">'+esc(v.direct)+'</a>'}
  if(ph)h+=td('font-size:12px;line-height:18px;color:'+NAVY+';',ph);
  if(v.email)h+=td('font-size:12px;line-height:18px;color:'+NAVY+';','Email: <a href="mailto:'+esc(v.email)+'" style="color:'+LINK+';text-decoration:underline">'+esc(v.email)+'</a>');
  h+='<tr><td style="padding-top:2px"><a href="'+esc(web)+'"><img src="'+(mode==='preview'&&imgf===DEFAULTS.img?IM[DEFAULTS.img]:b+imgf)+'" width="378" height="103" alt="Gulf Medical University" style="display:block;border:0"></a></td></tr>';
@@ -157,6 +159,6 @@ document.querySelectorAll('input').forEach(function(e){e.addEventListener('input
 /* ---------- start ---------- */
 $('hlogo').src=IM['logo.png'];load();try{if(sessionStorage.getItem('gmu_adm')==='1')unlock(true)}catch(e){}
 $('f_phone').value=$('a_phone').value;
-(function(){var p=new URLSearchParams(location.search),m={name:'f_name',title:'f_title',dept:'f_dept',ext:'f_ext',email:'f_email',phone:'f_phone'};for(var k in m)if(p.get(k))$(m[k]).value=p.get(k)})();
+(function(){var p=new URLSearchParams(location.search),m={name:'f_name',title:'f_title',dept:'f_dept',ext:'f_ext',direct:'f_direct',email:'f_email',phone:'f_phone'};for(var k in m)if(p.get(k))$(m[k]).value=p.get(k)})();
 render();
 </script></body></html>
