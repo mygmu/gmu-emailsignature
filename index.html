@@ -30,12 +30,14 @@ ol.steps{margin:0;padding-left:20px;line-height:1.75}ol.steps li{margin:2px 0}co
 .note{margin-top:12px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#78350F}
 details{margin-top:8px}summary{cursor:pointer;font-weight:600;font-size:13px}
 #exp{position:fixed;left:-10000px;top:0;width:620px;background:#fff}
-</style></head><body>
+.sw{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.swb{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #D1D5DB;cursor:pointer;padding:0}.swb.on{box-shadow:0 0 0 2px var(--ink)}#f_ncol{width:38px;height:30px;padding:0;border:1px solid #D1D5DB;border-radius:6px;background:#fff;cursor:pointer}</style></head><body>
 <header><div class="in"><span class="lg"><img id="hlogo" alt="Gulf Medical University" width="150" height="30"></span><div><h1>GMU Email Signature Generator</h1><p>Fill in your details, check the preview, then add it to Gmail or Outlook in one click.</p></div></div></header>
 <main>
 <section>
  <div class="card"><h2>1 &middot; Your details</h2>
   <label for="f_name">Full name <span class="o">(required)</span></label><input id="f_name" maxlength="40" type="text" autocomplete="name" placeholder="e.g. Dr. Layla Hassan Al Mansoori">
+  <label for="f_ncol">Name colour <span class="o">(default black)</span></label>
+  <div class="sw"><button type="button" class="swb" data-c="#000000" style="background:#000000" aria-label="Black"></button><button type="button" class="swb" data-c="#1F2937" style="background:#1F2937" aria-label="Dark grey"></button><button type="button" class="swb" data-c="#DC1E28" style="background:#DC1E28" aria-label="GMU red"></button><button type="button" class="swb" data-c="#9E7D2E" style="background:#9E7D2E" aria-label="GMU gold"></button><button type="button" class="swb" data-c="#1D4ED8" style="background:#1D4ED8" aria-label="Blue"></button><input id="f_ncol" type="color" value="#000000" aria-label="Custom name colour"><button type="button" class="btn s sm" id="ncol_reset">Black</button></div>
   <label for="f_title">Job title <span class="o">(required)</span></label><input id="f_title" maxlength="50" type="text" placeholder="e.g. Professor of Pharmacology">
   <label for="f_dept">Department / College <span class="o">(optional)</span></label><input id="f_dept" maxlength="50" type="text" placeholder="e.g. College of Pharmacy">
   <div class="g2"><div><label for="f_ext">Extension <span class="o">(optional)</span></label><input id="f_ext" maxlength="6" type="text" inputmode="numeric" placeholder="1234"></div>
@@ -117,7 +119,7 @@ function unlock(on){$('a_lock').hidden=on;$('a_body').hidden=!on;try{on?sessionS
 function base(){var b=$('a_base').value.trim();if(b&&b.slice(-1)!=='/')b+='/';return b}
 /* ---------- signature html ---------- */
 function V(){return{name:$('f_name').value.trim(),title:$('f_title').value.trim(),dept:$('f_dept').value.trim(),ext:$('f_ext').value.trim(),mobile:$('f_mobile').value.trim(),email:$('f_email').value.trim(),loc:$('f_loc').value.trim(),web:$('f_web').value.trim(),
- ll:$('f_ll').value.trim(),lu:url($('f_lu').value),extra:$('f_extra').value.trim(),purl:url($('f_purl').value),main:$('a_main').value.trim()}}
+ ll:$('f_ll').value.trim(),lu:url($('f_lu').value),extra:$('f_extra').value.trim(),purl:url($('f_purl').value),main:$('a_main').value.trim(),ncol:/^#[0-9a-fA-F]{6}$/.test($('f_ncol').value)?$('f_ncol').value:'#000000'}}
 function sig(mode){var v=V(),b=base();
  var nm=function(f){var m=A.img[f];return m&&m.trim()?m.trim():f};
  var src=function(f){var n=nm(f);return(mode==='preview'&&n===f)?IM[f]:b+n};
@@ -138,7 +140,7 @@ function sig(mode){var v=V(),b=base();
  h+='<td width="380" valign="top" style="width:380px;padding:12px 12px 8px 14px"><table cellpadding="0" cellspacing="0" border="0" width="354" style="border-collapse:collapse;width:354px"><tr>';
  if(ps)h+='<td width="72" valign="top" style="padding:0 10px 0 0"><img src="'+esc(ps)+'" width="62" height="62" alt="'+esc(v.name)+'" style="display:block;border:0;border-radius:50%"></td>';
  h+='<td valign="top"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">';
- h+='<tr><td style="font:800 17px/21px '+HF+';color:'+C.red+'">'+(esc(v.name)||'Your Name')+'</td></tr>';
+ h+='<tr><td style="font:800 17px/21px '+HF+';color:'+v.ncol+'">'+(esc(v.name)||'Your Name')+'</td></tr>';
  h+='<tr><td style="font:700 9px/14px '+HF+';letter-spacing:1.2px;color:'+C.ink+';padding-top:3px">'+(esc(v.title.toUpperCase())||'JOB TITLE')+'</td></tr>';
  if(v.extra)h+='<tr><td style="font:italic 11px/16px '+BF+';color:#4B5563;padding-top:2px">'+esc(v.extra)+'</td></tr>';
  if(v.dept)h+='<tr><td style="font:600 11px/16px '+BF+';color:#374151;padding-top:2px">'+esc(v.dept)+'</td></tr>';
@@ -191,8 +193,12 @@ $('a_pw').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDe
 $('a_lockbtn').onclick=function(){unlock(false)};
 $('a_reset').onclick=function(){try{localStorage.removeItem('gmu_sig_admin')}catch(e){}load();render();$('a_res').textContent='Reset to standard settings.'};
 document.querySelectorAll('input,textarea').forEach(function(e){if(e.type!=='file')e.addEventListener('input',function(){if(e.classList.contains('bad'))e.classList.remove('bad');if(e.id.indexOf('a_')===0&&e.id!=='a_pw')save();render()});e.addEventListener('change',function(){tryToggle(e)})});
+function swSync(){var c=$('f_ncol').value.toLowerCase();document.querySelectorAll('.swb').forEach(function(b){b.classList.toggle('on',b.dataset.c.toLowerCase()===c)})}
+document.querySelectorAll('.swb').forEach(function(b){b.onclick=function(){$('f_ncol').value=b.dataset.c;swSync();render()}});
+$('ncol_reset').onclick=function(){$('f_ncol').value='#000000';swSync();render()};
+$('f_ncol').addEventListener('input',swSync);
 /* ---------- start ---------- */
 $('hlogo').src=IM['logo.png'];load();try{if(sessionStorage.getItem('gmu_adm')==='1')unlock(true)}catch(e){}$('f_loc').value=DEFAULTS.loc;$('f_web').value=DEFAULTS.web;
 (function(){var p=new URLSearchParams(location.search),m={name:'f_name',title:'f_title',dept:'f_dept',ext:'f_ext',mobile:'f_mobile',email:'f_email'};for(var k in m)if(p.get(k))$(m[k]).value=p.get(k)})();
-drawPhoto();render();
+swSync();drawPhoto();render();
 </script></body></html>
