@@ -40,13 +40,14 @@ details{margin-top:4px}summary{cursor:pointer;font-weight:600;font-size:13px}
 <main>
 <section>
  <div class="card"><h2>Your details</h2>
-  <label for="f_name">Full name <span class="o">(required)</span></label><input id="f_name" type="text" maxlength="50" autocomplete="name" placeholder="e.g. Dr. Layla Hassan Al Mansoori">
-  <label for="f_title">Designation <span class="o">(required)</span></label><input id="f_title" type="text" maxlength="60" placeholder="e.g. Professor of Pharmacology">
-  <label for="f_dept">Department <span class="o">(optional)</span></label><input id="f_dept" type="text" maxlength="60" placeholder="e.g. College of Pharmacy">
+  <label for="f_name">Full name <span class="o">(required)</span></label><input id="f_name" type="text" maxlength="100" autocomplete="name" placeholder="e.g. Dr. Layla Hassan Al Mansoori">
+  <label for="f_title">Designation <span class="o">(required)</span></label><input id="f_title" type="text" maxlength="150" placeholder="e.g. Professor of Pharmacology">
+  <label for="f_title2">Second designation <span class="o">(optional)</span></label><input id="f_title2" type="text" maxlength="150" placeholder="e.g. Director, Centre for Research">
+  <label for="f_dept">Department <span class="o">(optional)</span></label><input id="f_dept" type="text" maxlength="150" placeholder="e.g. College of Pharmacy">
   <div class="g2"><div><label for="f_phone">Telephone</label><input id="f_phone" type="text" maxlength="24" inputmode="tel"></div>
   <div><label for="f_ext">Extension <span class="o">(optional)</span></label><input id="f_ext" type="text" maxlength="8" inputmode="numeric" placeholder="1234"></div></div>
   <div class="g2"><div><label for="f_direct">Direct number <span class="o">(optional)</span></label><input id="f_direct" type="text" maxlength="24" inputmode="tel" placeholder="+971 6 000 0000"></div><div></div></div>
-  <label for="f_email">Email <span class="o">(required)</span></label><input id="f_email" type="email" maxlength="70" autocomplete="email" placeholder="layla.almansoori@gmu.ac.ae">
+  <label for="f_email">Email <span class="o">(required)</span></label><input id="f_email" type="email" maxlength="100" autocomplete="email" placeholder="layla.almansoori@gmu.ac.ae">
   <p class="hint">The layout, colours, banner, social icons and disclaimer follow the template approved by Thumbay Media and cannot be changed here.</p>
  </div>
  <div class="card"><details id="adm"><summary>Admin settings (password required)</summary>
@@ -102,7 +103,7 @@ function save(){var s={};AK.forEach(function(k){s[k]=$(k).value});try{localStora
 function unlock(on){$('a_lock').hidden=on;$('a_body').hidden=!on;try{on?sessionStorage.setItem('gmu_adm','1'):sessionStorage.removeItem('gmu_adm')}catch(e){}}
 function base(){var b=$('a_base').value.trim();if(b&&b.slice(-1)!=='/')b+='/';return b}
 /* ---------- signature (approved Thumbay Media template) ---------- */
-function V(){return{name:$('f_name').value.trim(),title:$('f_title').value.trim(),dept:$('f_dept').value.trim(),phone:$('f_phone').value.trim(),ext:$('f_ext').value.trim(),direct:$('f_direct').value.trim(),email:$('f_email').value.trim()}}
+function V(){return{name:$('f_name').value.trim(),title:$('f_title').value.trim(),title2:$('f_title2').value.trim(),dept:$('f_dept').value.trim(),phone:$('f_phone').value.trim(),ext:$('f_ext').value.trim(),direct:$('f_direct').value.trim(),email:$('f_email').value.trim()}}
 function sig(mode){var v=V(),b=base();var F='font-family:Arial,Helvetica,sans-serif;';
  var imgf=$('a_img').value.trim()||DEFAULTS.img;
  var src=function(f,def){return(mode==='preview'&&f===def)?IM[def]:b+f};
@@ -110,10 +111,11 @@ function sig(mode){var v=V(),b=base();var F='font-family:Arial,Helvetica,sans-se
  var gold='font-size:12px;line-height:18px;font-weight:bold;color:'+GOLD+';';
  var web=url($('a_fb').value)&&0||DEFAULTS.web;
  var soc=function(k,key,alt){var l=url($(k).value)||DEFAULTS[key]||web;return'<a href="'+esc(l)+'" style="text-decoration:none"><img src="'+src('soc_'+key+'.png','soc_'+key+'.png')+'" width="17" height="17" alt="'+alt+'" style="border:0;vertical-align:middle;margin-right:4px"></a>'};
- var h='<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;'+F+'font-size:12px;line-height:18px;color:'+NAVY+'">';
+ var h='<table cellpadding="0" cellspacing="0" border="0" '+(mode==='preview'?'':'width="560" ')+'style="'+(mode==='preview'?'width:100%;':'width:560px;')+'max-width:560px;border-collapse:collapse;word-wrap:break-word;'+F+'font-size:12px;line-height:18px;color:'+NAVY+'">';
  h+=td('font-size:12px;line-height:18px;font-weight:bold;color:'+NAVY+';','Thanks &amp; Regards');
  h+=td('font-size:12px;line-height:18px;font-weight:bold;color:'+NAVY+';',esc(v.name)||'Full Name');
  h+=td(gold,esc(v.title)||'Designation');
+ if(v.title2)h+=td(gold,esc(v.title2));
  if(v.dept)h+=td(gold,esc(v.dept));
  h+=td(gold,'Gulf Medical University');
  var ph='';if(v.phone){var tel=v.phone.replace(/[^\d+]/g,'');ph='Tel: <a href="tel:'+esc(tel)+'" style="color:'+LINK+';text-decoration:underline">'+esc(v.phone)+'</a>'+(v.ext?' Ext: '+esc(v.ext):'')}else if(v.ext){ph='Ext: '+esc(v.ext)}
@@ -123,7 +125,7 @@ function sig(mode){var v=V(),b=base();var F='font-family:Arial,Helvetica,sans-se
  h+='<tr><td style="padding-top:2px"><a href="'+esc(web)+'"><img src="'+(mode==='preview'&&imgf===DEFAULTS.img?IM[DEFAULTS.img]:b+imgf)+'" width="378" height="103" alt="Gulf Medical University" style="display:block;border:0"></a></td></tr>';
  h+=td('padding-top:18px;font-size:10px;line-height:14px;color:#222222;','Discover more about us,');
  h+='<tr><td style="padding-top:4px">'+soc('a_fb','fb','Facebook')+soc('a_li','li','LinkedIn')+soc('a_x','x','X')+soc('a_ig','ig','Instagram')+soc('a_yt','yt','YouTube')+'</td></tr>';
- h+=td('padding-top:16px;font-size:8px;line-height:14px;color:#BDBDBD;max-width:560px;',esc(DEFAULTS.disc));
+ h+=td('padding-top:16px;font-size:8px;line-height:14px;color:#BDBDBD;',esc(DEFAULTS.disc));
  return h+'</table>'}
 /* ---------- render / counter ---------- */
 var LIMIT=10000;
@@ -159,6 +161,6 @@ document.querySelectorAll('input').forEach(function(e){e.addEventListener('input
 /* ---------- start ---------- */
 $('hlogo').src=IM['logo.png'];load();try{if(sessionStorage.getItem('gmu_adm')==='1')unlock(true)}catch(e){}
 $('f_phone').value=$('a_phone').value;
-(function(){var p=new URLSearchParams(location.search),m={name:'f_name',title:'f_title',dept:'f_dept',ext:'f_ext',direct:'f_direct',email:'f_email',phone:'f_phone'};for(var k in m)if(p.get(k))$(m[k]).value=p.get(k)})();
+(function(){var p=new URLSearchParams(location.search),m={name:'f_name',title:'f_title',title2:'f_title2',dept:'f_dept',ext:'f_ext',direct:'f_direct',email:'f_email',phone:'f_phone'};for(var k in m)if(p.get(k))$(m[k]).value=p.get(k)})();
 render();
 </script></body></html>
